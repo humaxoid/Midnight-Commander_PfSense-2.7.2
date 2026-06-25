@@ -1,7 +1,7 @@
 # Midnight Commander for pfSense 2.7.2
 
-Scripts for the correct installation, Russian localization and complete removal
-of the **GNU Midnight Commander (mc)** file manager on pfSense 2.7.2
+Scripts for the correct installation and complete removal of the
+**GNU Midnight Commander (mc)** file manager on pfSense 2.7.2
 (based on FreeBSD 14.0).
 
 > 🇷🇺 Русская версия: [README.ru.md](../ru/README.ru.md)
@@ -27,8 +27,10 @@ back** to the stock pfSense version.
 | File | Purpose |
 |------|---------|
 | `install-mc.sh`   | Install mc from the FreeBSD 14 repo with automatic pkg rollback |
-| `mc-russian.sh`   | Russian localization: an `mcru` wrapper using locale `ru_RU.UTF-8` |
 | `uninstall-mc.sh` | Complete removal of mc, its dependencies and install traces |
+
+> Russian localization (the `mc-russian.sh` script that adds an `mcru` wrapper)
+> lives in the [`ru/`](../ru/) folder.
 
 ## Usage
 
@@ -52,25 +54,7 @@ rehash
 mc
 ```
 
-### 2. Russian localization (optional)
-
-```sh
-sh mc-russian.sh
-rehash
-mcru          # launch mc with a Russian interface
-```
-
-`mcru` is a wrapper that launches `mc` with the `ru_RU.UTF-8` locale. The plain
-`mc` keeps the system locale. For a one-off in the current session you can also:
-
-```sh
-setenv LANG ru_RU.UTF-8
-mc
-```
-
-Your terminal / SSH client (PuTTY, etc.) must run in **UTF-8** encoding.
-
-### 3. Removal
+### 2. Removal
 
 First you can preview what will be removed without touching anything:
 

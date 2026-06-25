@@ -26,13 +26,14 @@ version.
 | [`en/`](en/) | English |
 | [`ru/`](ru/) | Russian |
 
-Each folder contains the same three scripts:
+Both folders contain `install-mc.sh` and `uninstall-mc.sh`; the Russian
+localization script `mc-russian.sh` is only in [`ru/`](ru/).
 
-| Script | Purpose |
-|--------|---------|
-| `install-mc.sh`   | Install mc from the FreeBSD 14 repo, with automatic `pkg` rollback |
-| `mc-russian.sh`   | Russian localization: an `mcru` wrapper using locale `ru_RU.UTF-8` |
-| `uninstall-mc.sh` | Complete removal of mc, its dependencies and install traces (`-n` = dry-run) |
+| Script | Purpose | Folder |
+|--------|---------|--------|
+| `install-mc.sh`   | Install mc from the FreeBSD 14 repo, with automatic `pkg` rollback | `en/`, `ru/` |
+| `uninstall-mc.sh` | Complete removal of mc, its dependencies and install traces (`-n` = dry-run) | `en/`, `ru/` |
+| `mc-russian.sh`   | Russian localization: an `mcru` wrapper using locale `ru_RU.UTF-8` | `ru/` |
 
 ## Quick start
 
@@ -42,7 +43,7 @@ preserve LF line endings) and run them **as root**:
 ```sh
 sh install-mc.sh        # install
 rehash                  # tcsh: make the mc command visible
-sh mc-russian.sh        # optional: Russian interface -> command `mcru`
+sh mc-russian.sh        # optional (ru/ only): Russian interface -> command `mcru`
 sh uninstall-mc.sh -n   # preview removal (dry-run)
 sh uninstall-mc.sh      # remove everything
 ```
